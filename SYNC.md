@@ -3,8 +3,8 @@
 - Read [docs/personal-fork-changes.md](docs/personal-fork-changes.md) before syncing.
 - Work on a task branch. Never reset, rebase, or develop directly on `personal`.
 - Merge current `pingdotgg/t3code` main, then reconcile only the completion sound asset,
-  icon-only sidebar working status, pinned-thread idle reminders, desktop identity/local signing,
-  opt-in telemetry, and fork CI runners.
+  icon-only sidebar working status, desktop identity/local signing, opt-in telemetry, and fork CI
+  runners.
 - Keep the rest of the sidebar upstream, including rows, thread actions, search, drafts, pinning,
   ordering, provider/model icons, shelf persistence, and PR state. Do not restore worktree grouping.
 - Keep the approved opt-in telemetry exception from the inventory; other server behavior,
