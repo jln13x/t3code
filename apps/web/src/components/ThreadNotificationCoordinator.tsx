@@ -33,7 +33,6 @@ import {
   threadNotificationTag,
   unlockNotificationAudio,
 } from "../threadNotifications";
-import { startPinnedThreadReminders } from "./PinnedThreadReminders";
 import { resolveBackgroundThreadRequest } from "./backgroundThreadAnnouncement";
 import { resolveSidebarThreadStatus, type SidebarThreadStatus } from "./Sidebar.logic";
 import {
@@ -423,27 +422,9 @@ export function startThreadNotifications(
     };
   };
 
-  let stopReminders: (() => void) | undefined;
   const onSettings = () => {
     applyMode();
     syncEnvironments();
-    const settings = getClientSettings();
-    if (settings.notificationMode !== "off" || settings.inAppNotificationsEnabled) {
-      stopReminders ??= startPinnedThreadReminders(
-        registry,
-        router,
-        trackNotification,
-        (environmentId, threadId, toast) => {
-          const key = threadKey({ environmentId, threadId });
-          const id: ToastId = toastManager.add({ ...toast, onRemove: () => forgetToast(key, id) });
-          openToasts.set(key, [...(openToasts.get(key) ?? []), id]);
-          return id;
-        },
-      );
-    } else {
-      stopReminders?.();
-      stopReminders = undefined;
-    }
   };
   const unsubscribeSettings = subscribeClientSettings(onSettings);
   const unsubscribeEnvironmentIds = registry.subscribe(
@@ -462,7 +443,6 @@ export function startThreadNotifications(
   onSettings();
 
   return () => {
-    stopReminders?.();
     unsubscribeSettings();
     unsubscribeEnvironmentIds();
     for (const unsubscribe of unsubscribeHidden) unsubscribe();
