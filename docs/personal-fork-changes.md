@@ -4,11 +4,12 @@ The fork maintains its success sound, icon-only working status, a distinct local
 desktop identity, opt-in telemetry, and fork CI runners. Other product behavior, including the rest
 of the sidebar, follows upstream.
 
-Reviewed against upstream `b68de0fb09` on 2026-11-28. The success cue, icon-only running status,
+Reviewed against upstream `3693a811fe` on 2026-12-04. The success cue, icon-only running status,
 desktop identity/local signing, opt-in telemetry, and repository-aware CI runners are preserved. Worktree grouping and other retired customizations remain retired.
 Server behavior follows upstream except for the approved telemetry exception below; wire contracts,
 mobile, providers, resources, settings, notification delivery, and thread actions follow upstream.
-Sibling-thread actions retain the existing worktree. The telemetry exception keeps upstream's
+Sibling-thread actions retain the existing worktree. Upstream sidebar row customization and
+status placement are retained, with icon-only running status in regular and project-folder rows. The telemetry exception keeps upstream's
 DO_NOT_TRACK and managed-policy controls. Upstream now avoids provider sign-in files for analytics
 identity entirely, replacing the fork's conditional identity-read guard.
 CI uses upstream jobs with repository-aware Ubuntu and macOS 26 fallbacks.
@@ -79,8 +80,9 @@ CI uses upstream jobs with repository-aware Ubuntu and macOS 26 fallbacks.
 
 ## Retired on 2026-09-20
 
-- Cross-environment chat transfer, Git snapshot transport, imported-history overlays, and transfer
-  actions are removed. No user data or previously transferred checkout files are deleted.
+- The former fork-specific cross-environment chat transfer, Git snapshot transport, and imported-history
+  overlays remain removed. Upstream owns cross-machine thread continuation and import; retain its
+  actions and permission checks. No user data or previously transferred checkout files are deleted.
 - Checkout-wide lifecycle actions, shared terminals/previews/files/diffs, the previous sidebar
   typography and status markers, custom archive/Undo controls, and `chat.newInWorktree` are removed.
   The compact row layout retained then was retired on 2026-10-13; the current icon-only working
