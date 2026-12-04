@@ -1,19 +1,17 @@
 # Personal fork changes
 
-The fork maintains its success sound, icon-only working status, pinned-thread idle reminders, a
-distinct locally installable desktop identity, opt-in telemetry, and fork CI runners. Other product behavior,
-including the rest of the sidebar, follows upstream.
+The fork maintains its success sound, icon-only working status, a distinct locally installable
+desktop identity, opt-in telemetry, and fork CI runners. Other product behavior, including the rest
+of the sidebar, follows upstream.
 
-Reviewed against upstream `4f3c1a30ac` on 2026-12-01. The success cue, icon-only running status,
-pinned-thread idle reminders, desktop identity/local signing, opt-in telemetry, and repository-aware
-CI runners are preserved. Worktree grouping and other retired customizations remain retired.
+Reviewed against upstream `b68de0fb09` on 2026-11-28. The success cue, icon-only running status,
+desktop identity/local signing, opt-in telemetry, and repository-aware CI runners are preserved. Worktree grouping and other retired customizations remain retired.
 Server behavior follows upstream except for the approved telemetry exception below; wire contracts,
 mobile, providers, resources, settings, notification delivery, and thread actions follow upstream.
-Sibling-thread actions retain the existing worktree. Upstream sidebar row customization and
-status placement are retained, with the icon-only running exception in regular and project-folder rows. The telemetry exception keeps upstream's
+Sibling-thread actions retain the existing worktree. The telemetry exception keeps upstream's
 DO_NOT_TRACK and managed-policy controls. Upstream now avoids provider sign-in files for analytics
-identity entirely, replacing the fork's conditional identity-read guard. Reminder copy stays translated
-in every web locale, including Polish. CI uses upstream jobs with repository-aware Ubuntu and macOS 26 fallbacks.
+identity entirely, replacing the fork's conditional identity-read guard.
+CI uses upstream jobs with repository-aware Ubuntu and macOS 26 fallbacks.
 
 ## Maintained differences
 
@@ -24,16 +22,10 @@ in every web locale, including Polish. CI uses upstream jobs with repository-awa
 - Attention audio follows upstream. There is no second completion detector, custom audio engine,
   always-on override, native notification bridge, or offline completion queue.
 
-### Sidebar working status and pinned-thread reminders
+### Sidebar working status
 
 - Sidebar rows show only the blue working icon for a running agent: no "Working"/"Goal" text or
   elapsed time. The label stays available to screen readers. Other row statuses follow upstream.
-- Pinned threads act as high priority. In a connected environment, while a pinned thread has no
-  running agent or background work that can wake it and is not snoozed, archived, or open in a focused window,
-  the web/desktop client repeats an idle reminder every 2.5 minutes (`PinnedThreadReminders`). It
-  uses upstream's hidden-thread filters, sound, toast, and system-notification settings and adds no
-  server state, so it works against unmodified upstream servers. A web tab or desktop window must
-  stay open. Mobile follows upstream and does not remind.
 
 ### Opt-in telemetry
 
@@ -65,6 +57,12 @@ in every web locale, including Polish. CI uses upstream jobs with repository-awa
   Blacksmith, Expo, release secrets, or upstream-only integrations; enabled, they queue for 24 hours
   or do nothing useful.
 
+## Retired on 2026-12-03
+
+- Pinned-thread idle reminders are removed. The web/desktop client no longer repeats toasts,
+  sounds, or system notifications while a pinned thread is idle. Pinning and notifications follow
+  upstream. Do not restore them during syncs.
+
 ## Retired on 2026-10-13
 
 - Web/desktop sidebar worktree grouping, checkout headers, and compact active rows are removed.
@@ -81,9 +79,8 @@ in every web locale, including Polish. CI uses upstream jobs with repository-awa
 
 ## Retired on 2026-09-20
 
-- The former fork-specific cross-environment chat transfer, Git snapshot transport, and imported-history
-  overlays remain removed. Upstream now owns cross-machine thread continuation and import; retain its
-  actions and permission checks. No user data or previously transferred checkout files are deleted.
+- Cross-environment chat transfer, Git snapshot transport, imported-history overlays, and transfer
+  actions are removed. No user data or previously transferred checkout files are deleted.
 - Checkout-wide lifecycle actions, shared terminals/previews/files/diffs, the previous sidebar
   typography and status markers, custom archive/Undo controls, and `chat.newInWorktree` are removed.
   The compact row layout retained then was retired on 2026-10-13; the current icon-only working
