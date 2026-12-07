@@ -4,7 +4,7 @@ The fork maintains its success sound, icon-only working status, a distinct local
 desktop identity, opt-in telemetry, and fork CI runners. Other product behavior, including the rest
 of the sidebar, follows upstream.
 
-Reviewed against upstream `3693a811fe` on 2026-12-04. The success cue, icon-only running status,
+Reviewed against upstream `48e8db406b` on 2026-12-07. The success cue, icon-only running status,
 desktop identity/local signing, opt-in telemetry, and repository-aware CI runners are preserved. Worktree grouping and other retired customizations remain retired.
 Server behavior follows upstream except for the approved telemetry exception below; wire contracts,
 mobile, providers, resources, settings, notification delivery, and thread actions follow upstream.
@@ -13,6 +13,7 @@ status placement are retained, with icon-only running status in regular and proj
 DO_NOT_TRACK and managed-policy controls. Upstream now avoids provider sign-in files for analytics
 identity entirely, replacing the fork's conditional identity-read guard.
 CI uses upstream jobs with repository-aware Ubuntu and macOS 26 fallbacks.
+The local signing runbook now lives in `SYNC.md`; the obsolete scripts documentation is removed.
 
 ## Maintained differences
 
