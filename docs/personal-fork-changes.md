@@ -4,8 +4,9 @@ The fork maintains its success sound, icon-only working status, a distinct local
 desktop identity, opt-in telemetry, and fork CI runners. Other product behavior, including the rest
 of the sidebar, follows upstream.
 
-Reviewed against upstream `48e8db406b` on 2026-12-07. The success cue, icon-only running status,
+Reviewed against upstream `e65a054f6a` on 2026-12-10. The success cue, icon-only running status,
 desktop identity/local signing, opt-in telemetry, and repository-aware CI runners are preserved. Worktree grouping and other retired customizations remain retired.
+Upstream experimental thread groups and outline rows follow upstream; these do not restore the retired fork worktree groups.
 Server behavior follows upstream except for the approved telemetry exception below; wire contracts,
 mobile, providers, resources, settings, notification delivery, and thread actions follow upstream.
 Sibling-thread actions retain the existing worktree. Upstream sidebar row customization and
