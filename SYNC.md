@@ -10,7 +10,7 @@
 - Keep the approved opt-in telemetry exception from the inventory; other server behavior,
   wire contracts, resources, notification delivery, and settings follow upstream.
 - Update the inventory when upstream replaces a customization. Do not restore retired features.
-- Run `vp check`, `vp run typecheck`, and focused sidebar, notification, and desktop identity tests.
+- Run `vp run check` (format, lint, and type checking) and focused sidebar, notification, and desktop identity tests.
   Run `vp run lint:mobile` if the sync changes native mobile code.
 - Only `CI` and GitHub's `Dependency Graph` run on the fork; every other workflow is disabled in
   GitHub, not in files. Keep upstream workflow files unedited, except the repository-aware `runs-on` lines in `ci.yml`.

@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off
+// oxlint-disable effecttsgo/node-builtin-import -- Installation transaction fixtures exercise the real temporary filesystem.
 
 import * as NodeFSP from "node:fs/promises";
 import * as NodeOS from "node:os";
