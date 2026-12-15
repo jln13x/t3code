@@ -38,12 +38,15 @@ count as product use.
   values, and secret-shaped strings, and only attaches bounded conversation traces when the user
   explicitly previews and sends them. Each report is sent under its own id without `installId` or
   host properties, in a request of its own, so it links to no install or other report; reports sent
-  without a preview carry only their categories.
+  without a preview carry only their categories and the closed code of the tool failure they
+  follow. With no install to count, the machine dedupes instead: it sends one such report per
+  subject and code a day and keeps repeats local, so a day's reports of a problem count machines.
+- A declared tool failure reaches the MCP result as its message alone. Its code is only known where
+  the handler fails, so [`ToolFailures.ts`](../../apps/server/src/mcp/ToolFailures.ts) carries it
+  to `mcp.tool.invoked` and to feedback; reading it from the result reports `unknown`.
 - Delivery ([`AnalyticsService.ts`](../../apps/server/src/telemetry/AnalyticsService.ts)) attaches a
   UUID per event, backs off on failure, and drops batches after bounded retries so a stuck batch
   cannot loop forever.
-- Dev-runner servers and servers on CI runners disable telemetry (and relay tracing) by default so
-  they do not inflate install counts. CI detection is `isCiEnvironment` in
-  [`otelEnvironment.ts`](../../packages/shared/src/otelEnvironment.ts). An explicit
-  `T3CODE_TELEMETRY_ENABLED=true` overrides both defaults; a managed policy that denies telemetry
-  overrides everything.
+- The personal fork requires `T3CODE_TELEMETRY_ENABLED=true` for product analytics and relay
+  tracing in every environment, including development and CI. A managed policy that denies
+  telemetry overrides the opt-in. See the [approved fork exception](../personal-fork-changes.md#opt-in-telemetry).

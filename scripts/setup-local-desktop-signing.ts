@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// @effect-diagnostics nodeBuiltinImport:off globalConsole:off
+// oxlint-disable effecttsgo/node-builtin-import, effecttsgo/global-console -- Local macOS signing setup uses Keychain tools and filesystem APIs before the application runtime.
 
 import * as NodeFSP from "node:fs/promises";
 import * as NodeOS from "node:os";
