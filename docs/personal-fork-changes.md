@@ -4,15 +4,16 @@ The fork maintains its success sound, icon-only working status, a distinct local
 desktop identity, opt-in telemetry, and fork CI runners. Other product behavior, including the rest
 of the sidebar, follows upstream.
 
-Reviewed against upstream `1e11f3fa86` on 2026-12-22. The success cue, icon-only running status,
+Reviewed against upstream `7be237cedb` on 2026-12-25. The success cue, icon-only running status,
 desktop identity/local signing, opt-in telemetry, and repository-aware CI runners are preserved. Worktree grouping and other retired customizations remain retired.
 Upstream experimental thread groups and outline rows follow upstream; these do not restore the retired fork worktree groups.
 Server behavior follows upstream except for the approved telemetry exception below; wire contracts,
 mobile, providers, resources, settings, notification delivery, and thread actions follow upstream.
 Sibling-thread actions retain the existing worktree. Upstream sidebar row customization and
-status placement are retained, with icon-only running status in regular and project-folder rows. The telemetry exception keeps upstream's
-DO_NOT_TRACK and managed-policy controls. Upstream now avoids provider sign-in files for analytics
-identity entirely, replacing the fork's conditional identity-read guard.
+status placement are retained, with icon-only running status in regular and project-folder rows.
+Upstream's three telemetry levels replace the fork's server-specific consent guard; the shared
+telemetry default is Off, and explicit choices, shell-discovery pauses, managed policies,
+DO_NOT_TRACK, and delivery follow upstream. No wire schema or RPC differs from upstream.
 CI uses upstream jobs with repository-aware Ubuntu and macOS 26 fallbacks.
 The local signing runbook lives in `SYNC.md`. Upstream replaced plain `vp check` and the
 removed `typecheck` task with `vp run check`, which includes Effect lint and type checking.
@@ -33,15 +34,19 @@ removed `typecheck` task with `vp run check`, which includes Effect lint and typ
 
 ### Opt-in telemetry
 
-- Approved server exception (2026-11-24). Product analytics to `ingest.t3.codes` and relay tracing
-  are off unless `T3CODE_TELEMETRY_ENABLED=true` is set. Upstream enables it outside development and CI unless opted out. The default
-  lives in `telemetryOptedIn` (`AnalyticsService.ts`) and `isRelayTracingEnabled`
-  (`otelEnvironment.ts`); the desktop renderer asks for it after the login shell is read.
-- Upstream no longer reads provider sign-in files for analytics identity or owners.
-  Fork clients never send hashed Connect account or device ids
-  (`readClientOwnerParams`) to any environment, including upstream servers.
-- No wire contract changes. Upstream servers keep their own defaults. Mobile crash reports and
-  web builds with embedded relay tracing tokens follow upstream; fork builds embed no tokens.
+- Approved telemetry exception (2026-11-24). Product analytics and relay tracing default to Off.
+  Upstream's Privacy & telemetry settings now provide explicit opt-in to Minimal or Full;
+  `T3CODE_TELEMETRY_ENABLED=true` and `T3CODE_TELEMETRY_TIER` also follow upstream.
+  `DEFAULT_TELEMETRY_TIER` is the only consent default override. This replaces
+  `telemetryOptedIn`, the server startup owner-read guard, and the separate relay consent override.
+- Upstream owns saved consent, fleet changes, opt-out precedence, desktop shell discovery,
+  event filtering, identity reads, and delivery. Provider sign-in files are never analytics identity.
+- Fork clients never read or send Connect account or device IDs for connection analytics.
+  The guard now lives in upstream's `appendClientAnalyticsParams` and
+  `currentClientAnalyticsParams`, replacing `readClientOwnerParams`.
+- Wire schemas and RPCs are unchanged. Connected upstream servers retain their own defaults;
+  the fork does not raise their level without upstream's explicit confirmation flow. Mobile crash
+  reports and mobile relay switches remain upstream. Fork builds embed no relay tracing tokens.
 
 ### Desktop identity and local installation
 

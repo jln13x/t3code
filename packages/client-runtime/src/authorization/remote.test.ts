@@ -5,12 +5,14 @@ import * as Fiber from "effect/Fiber";
 import * as Schema from "effect/Schema";
 import * as TestClock from "effect/testing/TestClock";
 
-import { EnvironmentAuthInvalidError } from "@t3tools/contracts";
+import { EnvironmentAuthInvalidError } from "@t3tools/contracts/environmentHttp";
 import {
   bootstrapRemoteBearerSession,
+  currentClientAnalyticsParams,
   exchangeRemoteDpopAccessToken,
   issueRemoteDpopWebSocketTicket,
   issueRemoteWebSocketTicket,
+  resolveDirectBearerWebSocketConnection,
   resolveRemoteDpopWebSocketConnectionUrl,
   resolveRemoteWebSocketConnectionUrl,
 } from "./remote.ts";
@@ -265,7 +267,7 @@ describe("remote environment authorization", () => {
     }),
   );
 
-  it.effect("does not report the signed-in Connect account or this device", () =>
+  it.effect("omits account and device identifiers from new and cached connections", () =>
     Effect.gen(function* () {
       const fetch = recordedFetch(
         Response.json({ ticket: "ws-ticket", expiresAt: "2026-05-01T12:05:00.000Z" }),
@@ -291,10 +293,15 @@ describe("remote environment authorization", () => {
         ),
       );
 
-      expect(url.searchParams.has("clientOwner")).toBe(false);
-      expect(url.searchParams.has("clientDevice")).toBe(false);
+      expect(url.searchParams.get("clientOwner")).toBeNull();
+      expect(url.searchParams.get("clientDevice")).toBeNull();
       expect(url.toString()).not.toContain("user_connect");
       expect(url.toString()).not.toContain("device-1");
+      url.searchParams.set("clientOwner", "cached-account");
+      url.searchParams.set("clientDevice", "cached-device");
+      const refreshed = new URL(yield* currentClientAnalyticsParams(url.toString()));
+      expect(refreshed.searchParams.has("clientOwner")).toBe(false);
+      expect(refreshed.searchParams.has("clientDevice")).toBe(false);
     }),
   );
 
@@ -329,6 +336,45 @@ describe("remote environment authorization", () => {
         }),
       );
       expect(yield* Fiber.join(fiber)).toMatchObject({ environmentId: "environment-remote" });
+    }),
+  );
+
+  it.effect("keeps analytics out without consent and never reads the device ID", () =>
+    Effect.gen(function* () {
+      let enabled = false;
+      let reads = 0;
+      const connect = resolveDirectBearerWebSocketConnection({
+        wsBaseUrl: "wss://remote.example.com/",
+        bearerToken: "bearer-token",
+        clientMetadata: { label: "Test", surface: "mobile", deviceType: "mobile" },
+        connectionMethod: "direct",
+      }).pipe(
+        Effect.provideService(ClientCapabilities.CloudSession, {
+          identity: Effect.succeedSome({ accountId: "user_connect" }),
+          clerkToken: Effect.succeed("clerk-token"),
+        }),
+        Effect.provideService(ClientCapabilities.AnalyticsDevice, {
+          enabled: () => enabled,
+          id: Effect.gen(function* () {
+            reads++;
+            enabled = false;
+            return yield* Effect.succeedSome("device-1");
+          }),
+        }),
+      );
+      const expected = {
+        socketUrl: "wss://remote.example.com/ws",
+        socketHeaders: { authorization: "Bearer bearer-token" },
+      };
+      expect(yield* connect).toEqual(expected);
+      expect(reads).toBe(0);
+      enabled = true;
+      expect(yield* connect).toEqual({
+        ...expected,
+        socketUrl:
+          "wss://remote.example.com/ws?clientSurface=mobile&clientDeviceType=phone&connectionMethod=direct",
+      });
+      expect(reads).toBe(0);
     }),
   );
 });
