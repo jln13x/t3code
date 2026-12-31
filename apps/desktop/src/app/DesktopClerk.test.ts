@@ -49,6 +49,7 @@ import * as DesktopState from "./DesktopState.ts";
 import * as DesktopWebLinks from "./DesktopWebLinks.ts";
 import * as DesktopEnvironment from "./DesktopEnvironment.ts";
 import * as DesktopPreReadyFileSystem from "./DesktopPreReadyFileSystem.ts";
+import * as DesktopPreReadyPlatform from "./DesktopPreReadyPlatform.ts";
 
 const ignoreWebLinks = DesktopWebLinks.DesktopWebLinks.of({
   receive: () => Effect.void,
@@ -121,6 +122,13 @@ const layerDesktopClerk = (
         Layer.succeed(DesktopEnvironment.DesktopEnvironment, environment),
         Layer.succeed(ElectronApp.ElectronApp, electronApp),
         Layer.succeed(ElectronShell.ElectronShell, shell),
+        Layer.succeed(DesktopPreReadyPlatform.DesktopPreReadyElectronOptions, {
+          linux: null,
+          linuxPasswordStoreCommandLine: null,
+          completeForwardedLaunch: Effect.sync(() => {
+            events.push("completeForwardedLaunch");
+          }),
+        }),
         fileSystemLayer,
       ),
     ),
@@ -355,6 +363,7 @@ describe("DesktopClerk", () => {
         assert.deepEqual(events, [
           "setPath:userData:/tmp/app-data/t3code-fork",
           "requestSingleInstanceLock",
+          "completeForwardedLaunch",
           "quit",
         ]);
         assert.equal(createClerkBridgeMock.mock.calls.length, 0);

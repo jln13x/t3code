@@ -4,7 +4,7 @@ The fork maintains its success sound, icon-only working status, a distinct local
 desktop identity, opt-in telemetry, and fork CI runners. Other product behavior, including the rest
 of the sidebar, follows upstream.
 
-Reviewed against upstream `15fce003e0` on 2026-12-28. The success cue, icon-only running status,
+Reviewed against upstream `1a2d9908ec` on 2026-12-31. The success cue, icon-only running status,
 desktop identity/local signing, opt-in telemetry, and repository-aware CI runners are preserved. Worktree grouping and other retired customizations remain retired.
 Upstream experimental thread groups and outline rows follow upstream; these do not restore the retired fork worktree groups.
 Server behavior follows upstream except for the approved telemetry exception below; wire contracts,
@@ -14,8 +14,8 @@ status placement are retained, with icon-only running status in regular and proj
 Upstream's three telemetry levels replace the fork's server-specific consent guard; the shared
 telemetry default is Off, and explicit choices, shell-discovery pauses, managed policies,
 DO_NOT_TRACK, and delivery follow upstream. No wire schema or RPC differs from upstream.
-Upstream close-to-tray agent behavior, provider settings, shared-thread management, and reconnect
-fixes are retained. CI uses upstream job gating and checkout logic with repository-aware Ubuntu
+Upstream mobile settings, queued-skill interruption, draft persistence warnings, and queued-edit
+fixes are retained. The shortened upstream guides retain the fork privacy and signing notes. CI uses upstream job gating and checkout logic with repository-aware Ubuntu
 and macOS 26 fallbacks.
 The local signing runbook lives in `SYNC.md`. Upstream replaced plain `vp check` and the
 removed `typecheck` task with `vp run check`, which includes Effect lint and type checking.
