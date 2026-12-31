@@ -38,6 +38,15 @@ const encodeServerSettings = Schema.encodeSync(ServerSettings);
 const encodeServerSettingsPatch = Schema.encodeSync(ServerSettingsPatch);
 const decodeClaudeSettings = Schema.decodeUnknownSync(ClaudeSettings);
 
+it("keeps missing telemetry consent off while preserving explicit saved choices", () => {
+  expect(decodeClientSettings({}).telemetryTier).toBe("off");
+  expect(decodeServerSettings({}).telemetryTier).toBe("off");
+  for (const tier of ["minimal", "full"] as const) {
+    expect(decodeClientSettings({ telemetryTier: tier }).telemetryTier).toBe(tier);
+    expect(decodeServerSettings({ telemetryTier: tier }).telemetryTier).toBe(tier);
+  }
+});
+
 describe("storage cleanup settings", () => {
   it("keeps cleanup disabled for existing installations", () => {
     expect(decodeServerSettings({}).worktreeCleanup).toBeNull();
